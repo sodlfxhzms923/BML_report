@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 232">
+<defs>
+<linearGradient id="rim" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c1d3ff"/></linearGradient>
+<linearGradient id="dial" x2="1" y2="1"><stop stop-color="#5d85ff"/><stop offset="1" stop-color="#163bca"/></linearGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)"><path d="M0 28V0H28" fill="none" stroke="#aec5fb" opacity=".52"/></pattern>
+</defs>
+<path fill="url(#grid)" d="M67 0H480V232H0Z"/>
+<g fill="none" stroke="#b7cbff"><circle cx="307" cy="117" r="137"/><circle cx="307" cy="117" r="119"/><path stroke-dasharray="6 6" stroke="#7098f6" stroke-width="2" d="M4 178C45 86 118 205 146 120S260 20 314 88 440 200 489 126"/></g>
+<path fill="#ffad38" d="M136 104c-49-55 49-55 0 0"/><circle cx="136" cy="78" r="6" fill="white"/>
+<g transform="translate(307 113) rotate(24)">
+<circle cy="9" r="96" fill="#7195ef"/><circle r="96" fill="url(#rim)"/><circle r="85" fill="url(#dial)"/>
+<circle r="77" fill="none" stroke="#abc3ff" stroke-dasharray="1.4 6.66" stroke-width="6"/>
+<g fill="white" font-size="13" font-family="Arial" font-weight="bold" text-anchor="middle"><text y="-57">N</text><text y="67">S</text><text x="62" y="5">E</text><text x="-62" y="5">W</text></g>
+<path d="M0-52 19 0 0 52-19 0Z" fill="#fff"/><path d="M0 52 19 0H0Z" fill="#c1d7ff"/><path d="M0-52 19 0H-19Z" fill="#ffc048"/><path d="M0-52 19 0H0Z" fill="#ff9130"/>
+<circle r="10" fill="#fff"/><circle r="6" fill="#234edc"/></g></svg>

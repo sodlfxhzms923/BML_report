@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task Compass · 과제 우선순위</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="core.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#3059e9"/><circle cx="18" cy="18" r="12" fill="none" stroke="white" opacity=".6"/><path d="M26 9L21 21 10 27 15 15Z" fill="white"/><circle cx="18" cy="18" r="2.4" fill="#3059e9"/></svg>Task Compass</div>
+<div class="row"><button id="download"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>CSV 저장</button><button id="reset" title="모든 기록 삭제" aria-label="모든 기록 삭제"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button></div>
+</nav></header>
+<main>
+<section class="hero">
+<img src="compass.svg" alt="">
+<div class="eyebrow">과제 우선순위 플래너</div>
+<h1>어떤 과제부터 시작할까요?</h1>
+<p>마감까지 남은 시간과 과제의 중요도를 함께 비교해요.</p>
+<div class="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 4v5m6-7 2-2"/></svg><span id="clockLabel">결정 시간</span><b id="clock">00:00</b><button id="begin">측정 시작</button></div>
+</section>
+<p id="alert" role="alert" hidden></p>
+<div class="layout">
+<section class="panel formPanel">
+<h2><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 5H5v15h15v-7M9 15l1-4L19 2l3 3-9 9Z"/></svg></span><span id="formTitle">과제 추가</span></h2>
+<form id="entry" autocomplete="off">
+<label>과제 이름 <small>개인정보 제외</small><input id="name" placeholder="예: 경제학 보고서" required maxlength="60"></label>
+<label>마감 일시 <small>한국 시간</small><input type="datetime-local" id="due" required></label>
+<label>예상 소요 시간<div class="unit"><input type="number" inputmode="numeric" id="minutes" required min="1" max="10080" placeholder="예: 60"><span>분</span></div></label>
+<fieldset><legend>중요도</legend><div class="levels">
+<label><input type="radio" name="level" value="하"><span>낮음</span></label>
+<label><input type="radio" name="level" value="중" checked><span>보통</span></label>
+<label><input type="radio" name="level" value="상"><span>높음</span></label>
+</div></fieldset>
+<button class="primary wide" id="save">＋ 과제 추가</button>
+<button type="button" id="cancel" class="wide" hidden>수정 취소</button>
+</form>
+<p class="note">첫 입력부터 최종 선택까지 자동으로 시간을 재요.</p>
+</section>
+<section class="panel results">
+<div class="heading"><h2><span class="icon"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h9M9 18h6M3 6h1M3 12h1M3 18h1"/></svg></span><span id="title">내 과제</span><b id="count">0</b></h2><small>최대 20개</small></div>
+<div id="empty">
+<svg viewBox="0 0 174 136" width="174" aria-hidden="true">
+<ellipse cx="87" cy="121" rx="65" ry="6" fill="#e8efff"/>
+<g transform="rotate(-13 81 66)"><rect x="40" y="18" width="78" height="95" rx="10" fill="#c6d6ff" stroke="#98b4fb"/></g>
+<g transform="rotate(8 90 66)"><rect x="54" y="13" width="78" height="100" rx="10" fill="#fff" stroke="#9ab4fa" stroke-width="2"/>
+<rect x="75" y="7" width="36" height="14" rx="6" fill="#5681f6"/>
+<path d="M84 42h34M84 62h29M84 82h24" stroke="#cad8fa" stroke-width="5" stroke-linecap="round"/>
+<path d="M66 41l4 4 7-8M66 61l4 4 7-8M66 81l4 4 7-8" fill="none" stroke="#5077ed" stroke-width="3"/></g>
+<circle cx="126" cy="96" r="21" fill="#365eee"/><path d="M126 86v20M116 96h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<path d="M27 22v16M19 30h16M149 43v10M144 48h10" stroke="#f6a836" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<h3>아직 등록된 과제가 없어요</h3><p>과제를 2개 이상 추가하면<br>추천 순서와 이유를 확인할 수 있어요.</p></div>
+<div id="list"></div>
+<div id="actions"></div>
+<p role="status" id="status"></p>
+</section>
+</div>
+<footer><span>참여 코드 <b id="code"></b></span><span>이 기기에만 저장해요. CSV에는 과제 이름을 담지 않아요.</span></footer>
+</main>
+</body></html>
