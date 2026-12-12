@@ -1,6 +1,6 @@
 # 과제먼저 — 제품 개요
 제품명: 과제먼저
-버전: v1.0
+버전: v1.1
 최종 수정일: 2026-12-12
 관련 가설 ID: [H1](01-problem-and-hypotheses.md#h1), [H2](01-problem-and-hypotheses.md#h2)
 
@@ -26,7 +26,7 @@
 | 핵심 지표 | 초대 10명 중 7일 내 [M2](05-metrics.md#m2) 5명 이상, [M4](05-metrics.md#m4) 2명 이상 |
 | 모방하기 어려운 강점 | 아직 미확인. 추천을 거절한 이유를 축적해 규칙 개선 가능성 검토 |
 
-첫 2주는 [H1](01-problem-and-hypotheses.md#h1)만 판정한다. 착수 3~4명은 재측정, 2명 이하는 [P1](10-risks-and-pivot.md#p1) 검토 대상이다. [H2](01-problem-and-hypotheses.md#h2)는 [MS3](09-milestones.md#ms3)에서 별도 검증한다. 모든 수치는 계획이다.
+첫 2주의 대상은 [H1](01-problem-and-hypotheses.md#h1)의 첫 착수다. [사이클 1](11-bml-log.md#사이클-1)은 실제 참여자 없이 수행한 가상 시뮬레이션이다. [M2](05-metrics.md#m2)는 4/10(40%)으로 실패선 30% 미만과 통과선 50% 이상 사이에 있다. [MS0](09-milestones.md#ms0)는 재측정 대기이며 [P1](10-risks-and-pivot.md#p1) 적용과 후속 단계 진입을 보류한다. [H2](01-problem-and-hypotheses.md#h2)는 [MS3](09-milestones.md#ms3)에서 별도 검증한다. 위 캔버스의 목표와 합성 결과를 구분하고, 실제 시장의 가설은 미검증 상태로 둔다.
 
 ## 문서 맵
 

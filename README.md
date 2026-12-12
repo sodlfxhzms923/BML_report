@@ -1,5 +1,72 @@
 # BML_report
 
+제품 아이디어를 Build–Measure–Learn(BML) 방식으로 검증하기 위한 `lean-prd` 스킬과 적용 사례를 담은 대학 개인 과제다. 스킬은 가설·지표·MVP·실험·팀·기술 스택·마일스톤·전환 조건을 연결한 PRD 12개를 작성하고, 다음 호출에서 실험 근거를 반영한다. 이 프로젝트에서는 Claude Code 대신 **Codex**를 사용했다.
+
+[PRD 개요](docs/prd/00-overview.md) · [스킬 호출 기록](docs/skill-session.md) · [첫 사이클](docs/prd/11-bml-log.md) · [회고 초안](RETROSPECTIVE.md)
+
+## 첫 사이클 결과
+
+**실제 참여자 0명, 가상 대학생 10명으로 수행한 시뮬레이션이다.** 참여자 확보가 어려워 가상 프로필을 사용했다. MVP 기능 테스트는 실제 코드로 실행했다.
+
+| 항목 | 모의 결과 |
+|---|---|
+| H1 가치 가설의 첫 실험 E1 | 추천 1순위 선택 7명, 초대 후 168시간 미만에 해당 과제 착수 확인 4명 |
+| M2 추천 1순위 착수율 | 4/10(40%). 통과 50% 이상, 실패 30% 미만 사이여서 판정 보류 |
+| 전체 의사결정 시간 | 기존 평균 166.1초, 앱 평균 142.7초. 평균 기준 14.09% 단축, 개인별로는 5명 단축·5명 증가 |
+| 가상 만족도 | 3.1/5점. 시뮬레이션 규칙으로 산출 |
+
+첫 단계(MS0)는 독립 재측정 대기 상태다. Pivot·Persevere·Kill은 확정하지 않았다. 실제 사용자 자료가 생기면 가상 집단과 분리해 분석한다.
+
+[가정과 한계](experiments/cycle-1/simulation-assumptions.md) · [가상 CSV](experiments/cycle-1/simulated-results.csv) · [결과와 민감도 분석](experiments/cycle-1/analysis.md) · [기능 테스트 증빙](experiments/cycle-1/build-evidence.md)
+
+## Skill 사용 방법
+
+저장소를 프로젝트 루트로 열고 아래 문장을 Codex 대화창에 입력한다. 첫 호출에서는 고객, 성공 행동, 인력과 예산을 최대 세 문항으로 확인한다. 새 제품으로 시험하려면 현재 PRD를 보존할 수 있도록 별도 작업 사본을 사용한다.
+
+```text
+$lean-prd 대학생이 과제의 마감일, 예상 소요 시간, 중요도를 입력하면 처리 우선순위를 자동으로 추천해 주는 웹 서비스.
+```
+
+### cycle 호출
+
+해당 회차의 증빙을 `experiments/cycle-N/`에 준비한 뒤 가설과 실험, 데이터 구분을 명시한다. 아래는 이미 수행한 첫 호출이다. 다음 회차에는 새 증빙 경로를 사용한다.
+
+```text
+$lean-prd cycle
+experiments/cycle-1/에 저장된 첫 번째 BML 시뮬레이션 실험 결과를 바탕으로 기존 PRD를 갱신해 줘.
+```
+
+스킬은 사전에 정한 기준과 결과를 비교하고 11번 로그에 근거와 변경 내용을 남긴다. 경계 구간이면 재측정 규칙을 적용한다. Claude Code용 호출 형식은 `/lean-prd <아이디어>`와 `/lean-prd cycle`이다.
+
+## PRD 검증과 시뮬레이션 재현
+
+저장소 루트에서 Python 표준 라이브러리로 실행한다. 확인한 환경은 Python 3.13이다. Windows에서 필요하면 `python` 대신 `py`, Linux에서는 `python3`를 사용한다.
+
+```sh
+python .claude/skills/lean-prd/scripts/validate_prd.py docs/prd
+python .claude/skills/lean-prd/scripts/test_validate_prd.py
+```
+
+첫 명령은 기본 7개와 추가 6개 규칙을 검사하고 [VALIDATION.txt](docs/prd/VALIDATION.txt)를 UTF-8로 갱신한다. 종료 코드 0은 통과, 1은 검사 또는 저장 실패다. 문서 형식과 연결을 확인하며 실험의 진실성이나 시장성을 판정하지 않는다. 두 번째 명령은 임시 폴더에서 검증기를 테스트한다.
+
+```sh
+python -X utf8 experiments/cycle-1/simulate.py
+```
+
+고정 시드 `20261212`로 `simulated-results.csv`를 다시 쓰고 민감도 분석을 출력한다. 같은 시드로 재실행한 결과는 독립 표본에 포함하지 않는다.
+
+## 주요 파일 구조
+
+| 경로 | 내용 |
+|---|---|
+| [.claude/skills/lean-prd/](.claude/skills/lean-prd/) | 공통 SKILL.md, 참조 문서 4종, 템플릿 12종, 검증기와 테스트 |
+| [.agents/skills/lean-prd/SKILL.md](.agents/skills/lean-prd/SKILL.md) | Codex 진입점 |
+| [docs/prd/](docs/prd/) | 00~11 PRD와 검증 결과 |
+| [docs/skill-session.md](docs/skill-session.md) | 프롬프트, 질의응답, 수정 및 검증 이력 |
+| [mvp/](mvp/) | 정적 웹 앱, 추천·기록 로직, 자동 테스트 |
+| [experiments/cycle-1/](experiments/cycle-1/) | 실험 안내, Build 증빙, 시뮬레이션 코드·가정·결과·분석 |
+| [RETROSPECTIVE.md](RETROSPECTIVE.md) | Part D 회고 초안 |
+
 ## Task Compass · 과제먼저
 
 마감까지 남은 시간, 예상 소요 시간, 중요도로 먼저 시작할 과제를 추천한다. [첫 가치 가설](docs/prd/01-problem-and-hypotheses.md)의 E1 실험용 정적 웹 앱이다. 외부 라이브러리, 계정, API 키, 데이터베이스가 필요 없다.
