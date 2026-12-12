@@ -84,5 +84,5 @@ description: 제품 아이디어로 BML 기반 린 PRD 12종을 작성하고 cyc
 ## 두 모드의 완료 검사
 
 파일 수와 헤딩, 누락·중복 ID, 끊긴 링크, 기능별 가설, 수치 종료 조건, 스택 표의 빈칸을 점검한다.
-저장소 루트에서 `python .claude/skills/lean-prd/scripts/validate_prd.py docs/prd`를 실행한다. 인수는 제공된 스크립트의 사용법에 맞춘다.
-표준 출력과 오류를 `docs/prd/VALIDATION.txt`에 저장하고 실패 항목을 수정한 뒤 재실행한다. 스크립트 부재나 미해결 오류는 검증 미완료로 보고한다.
+저장소 루트에서 `python .claude/skills/lean-prd/scripts/validate_prd.py docs/prd --save`를 실행한다.
+검사 결과는 `docs/prd/VALIDATION.txt`에 저장된다. 종료 코드 1이면 문서 오류를 수정하고 2이면 실행 환경과 경로를 확인한 뒤 재실행한다. 0일 때만 정적 검사 통과로 기록한다. 수치의 의미와 출처는 별도로 검토한다.
